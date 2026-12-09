@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="banner-zh-title">
+  <title id="banner-zh-title">Open PCB Routing Benchmarks — 开源 PCB 自动布线公平基准测试</title>
+  <defs>
+    <linearGradient id="bg-grad-zh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2248"/>
+      <stop offset="55%" stop-color="#102d5d"/>
+      <stop offset="100%" stop-color="#163b78"/>
+    </linearGradient>
+    <clipPath id="banner-zh-clip"><rect x="0" y="0" width="1200" height="280" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#banner-zh-clip)" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', Arial, -apple-system, BlinkMacSystemFont, sans-serif">
+    <rect x="0" y="0" width="1200" height="280" fill="url(#bg-grad-zh)"/>
+
+    <!-- Subtle PCB grid & trace motif on right -->
+    <g opacity="0.16" stroke="#93c5fd" stroke-width="1">
+      <line x1="870" y1="0" x2="870" y2="280"/>
+      <line x1="940" y1="0" x2="940" y2="280"/>
+      <line x1="1010" y1="0" x2="1010" y2="280"/>
+      <line x1="1080" y1="0" x2="1080" y2="280"/>
+      <line x1="1150" y1="0" x2="1150" y2="280"/>
+      <line x1="850" y1="56" x2="1200" y2="56"/>
+      <line x1="850" y1="112" x2="1200" y2="112"/>
+      <line x1="850" y1="168" x2="1200" y2="168"/>
+      <line x1="850" y1="224" x2="1200" y2="224"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="900" y="38" width="252" height="204" rx="12" fill="#0b1a36" fill-opacity="0.55" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+      <rect x="980" y="96" width="84" height="84" rx="8" fill="#172f5c" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1.5"/>
+      <path d="M980 116 L952 116 L930 94 L930 68" stroke="#f87171" stroke-width="3"/>
+      <path d="M980 132 L944 132 L922 110 L922 68" stroke="#f87171" stroke-width="2.5"/>
+      <path d="M980 148 L956 148 L934 170 L934 208" stroke="#38bdf8" stroke-width="3"/>
+      <path d="M1064 116 L1096 116 L1118 94 L1118 68" stroke="#38bdf8" stroke-width="3"/>
+      <path d="M1064 138 L1106 138 L1124 156 L1124 208" stroke="#f87171" stroke-width="2.5"/>
+      <path d="M1010 180 L1010 206 L974 222" stroke="#34d399" stroke-width="2.5"/>
+      <path d="M1034 180 L1034 206 L1076 222" stroke="#34d399" stroke-width="2.5"/>
+      <circle cx="930" cy="68" r="5" fill="#0b1a36" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="922" cy="68" r="4.5" fill="#0b1a36" stroke="#facc15" stroke-width="2"/>
+      <circle cx="934" cy="208" r="5" fill="#0b1a36" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="1118" cy="68" r="5" fill="#0b1a36" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="1124" cy="208" r="5" fill="#0b1a36" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="974" cy="222" r="4.5" fill="#0b1a36" stroke="#facc15" stroke-width="2"/>
+      <circle cx="1076" cy="222" r="4.5" fill="#0b1a36" stroke="#facc15" stroke-width="2"/>
+    </g>
+
+    <!-- Left Content -->
+    <rect x="44" y="52" width="8" height="44" rx="4" fill="#38bdf8"/>
+    <text x="68" y="84" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="-0.3">Open PCB Routing Benchmarks</text>
+    <text x="68" y="122" font-size="16" fill="#dbeafe">用 14 块真实开源电路板与 KiCad 10 官方质检，给任意自动布线工具做公平体检</text>
+    <text x="68" y="148" font-size="13.5" fill="#93c5fd">防改规则作弊 · 嘉立创工艺核查 · 隐藏地铜逐层可视化 · 人类设计基线可复现</text>
+
+    <!-- Metric Pills -->
+    <g font-size="13.5" font-weight="600">
+      <rect x="68" y="182" width="166" height="38" rx="19" fill="#1e3a6d" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="151" y="206" text-anchor="middle" fill="#e0f2fe">14 块真实开源板</text>
+
+      <rect x="248" y="182" width="152" height="38" rx="19" fill="#1e3a6d" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <text x="324" y="206" text-anchor="middle" fill="#dbeafe">2 / 4 / 6 层覆盖</text>
+
+      <rect x="414" y="182" width="210" height="38" rx="19" fill="#0f5132" stroke="#34d399" stroke-opacity="0.6"/>
+      <text x="519" y="206" text-anchor="middle" fill="#d1fae5">14/14 KiCad 10 验证通过</text>
+
+      <rect x="638" y="182" width="196" height="38" rx="19" fill="#1e3a6d" stroke="#93c5fd" stroke-opacity="0.45"/>
+      <text x="736" y="206" text-anchor="middle" fill="#e2e8f0">MIT · 任意布线器可接入</text>
+    </g>
+
+    <text x="68" y="250" font-size="12" fill="#94a3b8">GPSX LAB LLC · https://github.com/GPSX-LAB/open-pcb-routing-benchmarks</text>
+  </g>
+</svg>

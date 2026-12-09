@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" role="img" aria-labelledby="wf-title">
+  <title id="wf-title">How Open PCB Routing Benchmarks Evaluates Any Router</title>
+  <defs>
+    <clipPath id="wf-clip"><rect x="0" y="0" width="1040" height="330" rx="16"/></clipPath>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g clip-path="url(#wf-clip)" font-family="Arial, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="1040" height="330" rx="16" fill="#f4f7fb" stroke="#c8dcf7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1040" height="62" fill="#102d5d"/>
+    <rect x="24" y="19" width="8" height="24" rx="4" fill="#38bdf8"/>
+    <text x="44" y="30" font-size="17" font-weight="700" fill="#ffffff">How the Benchmark Works (4 Reproducible Steps)</text>
+    <text x="44" y="48" font-size="12" fill="#bfdbfe">Same real boards · Same KiCad 10 judge · Original rules locked so no contender can weaken DRC</text>
+
+    <!-- Card 1 -->
+    <rect x="40" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="40" y="88" width="216" height="6" rx="3" fill="#2563eb"/>
+    <text x="56" y="118" font-size="14" font-weight="700" fill="#0f172a">1. Pick Real Board</text>
+    <text x="56" y="146" font-size="12" fill="#475569">Fetch pinned open-source</text>
+    <text x="56" y="164" font-size="12" fill="#475569">KiCad project by exact SHA</text>
+    <text x="56" y="196" font-size="11.5" fill="#64748b">• 2L, 4L, and 6L designs</text>
+    <text x="56" y="216" font-size="11.5" fill="#64748b">• Includes .pro &amp; .dru rules</text>
+    <rect x="56" y="250" width="184" height="18" rx="9" fill="#eff6ff"/>
+    <text x="148" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">scripts/fetch_corpus.py</text>
+
+    <line x1="256" y1="186" x2="284" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Card 2 -->
+    <rect x="288" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="288" y="88" width="216" height="6" rx="3" fill="#0f766e"/>
+    <text x="304" y="118" font-size="14" font-weight="700" fill="#0f172a">2. Strip Wires (S1/S2)</text>
+    <text x="304" y="146" font-size="12" fill="#475569">Prepare a clean sandbox</text>
+    <text x="304" y="164" font-size="12" fill="#475569">without touching placement</text>
+    <text x="304" y="196" font-size="11.5" fill="#64748b">• S1: fix crowded area</text>
+    <text x="304" y="216" font-size="11.5" fill="#64748b">• S2: reroute whole board</text>
+    <rect x="304" y="250" width="184" height="18" rx="9" fill="#f0fdfa"/>
+    <text x="396" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">judge/strip_board.py</text>
+
+    <line x1="504" y1="186" x2="532" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Card 3 -->
+    <rect x="536" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="536" y="88" width="216" height="6" rx="3" fill="#b45309"/>
+    <text x="552" y="118" font-size="14" font-weight="700" fill="#0f172a">3. Run Any Router</text>
+    <text x="552" y="146" font-size="12" fill="#475569">Plug in any router using</text>
+    <text x="552" y="164" font-size="12" fill="#475569">one simple CLI command</text>
+    <text x="552" y="196" font-size="11.5" fill="#64748b">• Oracle / FreeRouting</text>
+    <text x="552" y="216" font-size="11.5" fill="#64748b">• TraceForge / Custom CLI</text>
+    <rect x="552" y="250" width="184" height="18" rx="9" fill="#fffbeb"/>
+    <text x="644" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">runners/contract.md</text>
+
+    <line x1="752" y1="186" x2="780" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Card 4 -->
+    <rect x="784" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="784" y="88" width="216" height="6" rx="3" fill="#15803d"/>
+    <text x="800" y="118" font-size="14" font-weight="700" fill="#0f172a">4. Fair KiCad 10 Check</text>
+    <text x="800" y="146" font-size="12" fill="#475569">Restore original rules,</text>
+    <text x="800" y="164" font-size="12" fill="#475569">refill copper, and grade</text>
+    <text x="800" y="196" font-size="11.5" fill="#64748b">• 0 shorts &amp; 0 missing nets</text>
+    <text x="800" y="216" font-size="11.5" fill="#64748b">• Factory DFM + copper PNG</text>
+    <rect x="800" y="250" width="184" height="18" rx="9" fill="#f0fdf4"/>
+    <text x="892" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">judge/kicad_judge.py</text>
+
+    <text x="520" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Pass Gate: 0 Fatal DRC Errors  ·  0 Missing Connections  ·  99 mm Rule-Sanity Canary Passed</text>
+  </g>
+</svg>

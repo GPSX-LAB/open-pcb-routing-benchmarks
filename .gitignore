@@ -6,4 +6,4 @@ work/
 tmp/
 *.log
 .env*
-renders/
+/renders/

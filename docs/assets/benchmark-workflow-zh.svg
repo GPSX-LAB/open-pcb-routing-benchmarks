@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" role="img" aria-labelledby="wf-zh-title">
+  <title id="wf-zh-title">Open PCB Routing Benchmarks 四步公平评测流程</title>
+  <defs>
+    <clipPath id="wf-zh-clip"><rect x="0" y="0" width="1040" height="330" rx="16"/></clipPath>
+    <marker id="wf-zh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g clip-path="url(#wf-zh-clip)" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', Arial, -apple-system, BlinkMacSystemFont, sans-serif">
+    <rect x="0" y="0" width="1040" height="330" rx="16" fill="#f4f7fb" stroke="#c8dcf7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1040" height="62" fill="#102d5d"/>
+    <rect x="24" y="19" width="8" height="24" rx="4" fill="#38bdf8"/>
+    <text x="44" y="30" font-size="17" font-weight="700" fill="#ffffff">评测怎么跑：四步完成公平体检</text>
+    <text x="44" y="48" font-size="12" fill="#bfdbfe">同一批真实板卡 · 同一把 KiCad 10 裁判尺 · 质检前锁定原始规则，防止“放宽规则假通过”</text>
+
+    <!-- Card 1 -->
+    <rect x="40" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="40" y="88" width="216" height="6" rx="3" fill="#2563eb"/>
+    <text x="56" y="118" font-size="14" font-weight="700" fill="#0f172a">1. 选取真实开源板</text>
+    <text x="56" y="146" font-size="12" fill="#475569">按锁定版本号拉取</text>
+    <text x="56" y="164" font-size="12" fill="#475569">真实量产级开源硬件工程</text>
+    <text x="56" y="196" font-size="11.5" fill="#64748b">• 覆盖 2 层 / 4 层 / 6 层板</text>
+    <text x="56" y="216" font-size="11.5" fill="#64748b">• 保留原厂 .pro / .dru 规则</text>
+    <rect x="56" y="250" width="184" height="18" rx="9" fill="#eff6ff"/>
+    <text x="148" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">scripts/fetch_corpus.py</text>
+
+    <line x1="256" y1="186" x2="284" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-zh-arrow)"/>
+
+    <!-- Card 2 -->
+    <rect x="288" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="288" y="88" width="216" height="6" rx="3" fill="#0f766e"/>
+    <text x="304" y="118" font-size="14" font-weight="700" fill="#0f172a">2. 清空走线出考题</text>
+    <text x="304" y="146" font-size="12" fill="#475569">保持元件摆位不动，</text>
+    <text x="304" y="164" font-size="12" fill="#475569">在沙盒中剥除铜线与过孔</text>
+    <text x="304" y="196" font-size="11.5" fill="#64748b">• S1：局部拥堵区重布</text>
+    <text x="304" y="216" font-size="11.5" fill="#64748b">• S2：整板全量重布</text>
+    <rect x="304" y="250" width="184" height="18" rx="9" fill="#f0fdfa"/>
+    <text x="396" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">judge/strip_board.py</text>
+
+    <line x1="504" y1="186" x2="532" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-zh-arrow)"/>
+
+    <!-- Card 3 -->
+    <rect x="536" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="536" y="88" width="216" height="6" rx="3" fill="#b45309"/>
+    <text x="552" y="118" font-size="14" font-weight="700" fill="#0f172a">3. 接入任意布线器</text>
+    <text x="552" y="146" font-size="12" fill="#475569">统一命令行接口接入，</text>
+    <text x="552" y="164" font-size="12" fill="#475569">不绑死任何特定求解引擎</text>
+    <text x="552" y="196" font-size="11.5" fill="#64748b">• 人类原板 / FreeRouting</text>
+    <text x="552" y="216" font-size="11.5" fill="#64748b">• TraceForge / 自研工具</text>
+    <rect x="552" y="250" width="184" height="18" rx="9" fill="#fffbeb"/>
+    <text x="644" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">runners/contract.md</text>
+
+    <line x1="752" y1="186" x2="780" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#wf-zh-arrow)"/>
+
+    <!-- Card 4 -->
+    <rect x="784" y="88" width="216" height="196" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+    <rect x="784" y="88" width="216" height="6" rx="3" fill="#15803d"/>
+    <text x="800" y="118" font-size="14" font-weight="700" fill="#0f172a">4. KiCad 10 公平验收</text>
+    <text x="800" y="146" font-size="12" fill="#475569">回填原厂规则并重铺铜皮，</text>
+    <text x="800" y="164" font-size="12" fill="#475569">输出可验证硬指标与看图</text>
+    <text x="800" y="196" font-size="11.5" fill="#64748b">• 零短路 · 零飞线未连</text>
+    <text x="800" y="216" font-size="11.5" fill="#64748b">• 嘉立创 DFM + 隐铜图</text>
+    <rect x="800" y="250" width="184" height="18" rx="9" fill="#f0fdf4"/>
+    <text x="892" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">judge/kicad_judge.py</text>
+
+    <text x="520" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">通关硬门禁：致命 DRC 违规 = 0  ·  未连飞线 = 0  ·  99 mm 规则编译探针校验通过</text>
+  </g>
+</svg>
