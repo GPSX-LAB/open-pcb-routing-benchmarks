@@ -1,4 +1,4 @@
-# Open PCB Routing Benchmarks
+# <img src="./docs/assets/logo-spider.svg" width="36" height="36" align="absmiddle" alt="Open PCB Routing Benchmarks Logo" /> Open PCB Routing Benchmarks
 
 [English](./README.md) · [这是什么](#这是什么) · [它能做什么](#它能做什么) · [实板效果展示](#实板效果与开发过程产物) · [14 块板基线成绩](#14-块开源板实测基线kicad-1006) · [快速开始](#快速开始)
 
