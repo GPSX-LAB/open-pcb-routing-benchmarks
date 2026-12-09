@@ -1,0 +1,1959 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-09T03:16:53.942589+00:00",
+  "kicad_version": "10.0.6",
+  "host_platform": "Darwin arm64",
+  "runner": "oracle",
+  "mode": "oracle",
+  "queue": "all",
+  "fab_profile": "jlc",
+  "seeds": 1,
+  "board_count": 14,
+  "total_runs": 14,
+  "gate_passes": 14,
+  "gate_pass_rate": 1.0,
+  "board_summaries": [
+    {
+      "id": "l1_2l_sensor",
+      "lesson": 1,
+      "name": "SparkFun Qwiic IMU BMI330",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 30.0,
+        "q1": 30.0,
+        "q3": 30.0,
+        "min": 30.0,
+        "max": 30.0
+      },
+      "wirelength_mm": {
+        "median": 214.036,
+        "q1": 214.036,
+        "q3": 214.036,
+        "min": 214.036,
+        "max": 214.036
+      },
+      "avg_detour_ratio": {
+        "median": 1.079,
+        "q1": 1.079,
+        "q3": 1.079,
+        "min": 1.079,
+        "max": 1.079
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.449,
+        "q1": 2.449,
+        "q3": 2.449,
+        "min": 2.449,
+        "max": 2.449
+      }
+    },
+    {
+      "id": "l2_dcdc_power",
+      "lesson": 2,
+      "name": "Smart Battery Charger (Buck Power)",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 26.0,
+        "q1": 26.0,
+        "q3": 26.0,
+        "min": 26.0,
+        "max": 26.0
+      },
+      "wirelength_mm": {
+        "median": 495.587,
+        "q1": 495.587,
+        "q3": 495.587,
+        "min": 495.587,
+        "max": 495.587
+      },
+      "avg_detour_ratio": {
+        "median": 1.228,
+        "q1": 1.228,
+        "q3": 1.228,
+        "min": 1.228,
+        "max": 1.228
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.436,
+        "q1": 2.436,
+        "q3": 2.436,
+        "min": 2.436,
+        "max": 2.436
+      }
+    },
+    {
+      "id": "l3_4l_mcu_qfn",
+      "lesson": 3,
+      "name": "SparkFun Thing Plus ESP32-S3",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 130.0,
+        "q1": 130.0,
+        "q3": 130.0,
+        "min": 130.0,
+        "max": 130.0
+      },
+      "wirelength_mm": {
+        "median": 1442.678,
+        "q1": 1442.678,
+        "q3": 1442.678,
+        "min": 1442.678,
+        "max": 1442.678
+      },
+      "avg_detour_ratio": {
+        "median": 1.112,
+        "q1": 1.112,
+        "q3": 1.112,
+        "min": 1.112,
+        "max": 1.112
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 3.416,
+        "q1": 3.416,
+        "q3": 3.416,
+        "min": 3.416,
+        "max": 3.416
+      }
+    },
+    {
+      "id": "l4_dense_interface",
+      "lesson": 4,
+      "name": "SparkFun Particulate Matter Sensor Breakout BMV080",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 60.0,
+        "q1": 60.0,
+        "q3": 60.0,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "wirelength_mm": {
+        "median": 179.092,
+        "q1": 179.092,
+        "q3": 179.092,
+        "min": 179.092,
+        "max": 179.092
+      },
+      "avg_detour_ratio": {
+        "median": 1.125,
+        "q1": 1.125,
+        "q3": 1.125,
+        "min": 1.125,
+        "max": 1.125
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.471,
+        "q1": 2.471,
+        "q3": 2.471,
+        "min": 2.471,
+        "max": 2.471
+      }
+    },
+    {
+      "id": "l5_4l_usbc_power",
+      "lesson": 5,
+      "name": "Antmicro USB-C Power Adapter",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 229.0,
+        "q1": 229.0,
+        "q3": 229.0,
+        "min": 229.0,
+        "max": 229.0
+      },
+      "wirelength_mm": {
+        "median": 437.651,
+        "q1": 437.651,
+        "q3": 437.651,
+        "min": 437.651,
+        "max": 437.651
+      },
+      "avg_detour_ratio": {
+        "median": 0.955,
+        "q1": 0.955,
+        "q3": 0.955,
+        "min": 0.955,
+        "max": 0.955
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 3.737,
+        "q1": 3.737,
+        "q3": 3.737,
+        "min": 3.737,
+        "max": 3.737
+      }
+    },
+    {
+      "id": "l6_4l_audio_qfn",
+      "lesson": 6,
+      "name": "SparkFun Audio Player Breakout MY1690X-16S",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 66.0,
+        "q1": 66.0,
+        "q3": 66.0,
+        "min": 66.0,
+        "max": 66.0
+      },
+      "wirelength_mm": {
+        "median": 351.328,
+        "q1": 351.328,
+        "q3": 351.328,
+        "min": 351.328,
+        "max": 351.328
+      },
+      "avg_detour_ratio": {
+        "median": 1.113,
+        "q1": 1.113,
+        "q3": 1.113,
+        "min": 1.113,
+        "max": 1.113
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.633,
+        "q1": 2.633,
+        "q3": 2.633,
+        "min": 2.633,
+        "max": 2.633
+      }
+    },
+    {
+      "id": "l7_4l_touch_bga",
+      "lesson": 7,
+      "name": "SparkFun Red Vision Touch Display for RedBoard",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 90.0,
+        "q1": 90.0,
+        "q3": 90.0,
+        "min": 90.0,
+        "max": 90.0
+      },
+      "wirelength_mm": {
+        "median": 932.435,
+        "q1": 932.435,
+        "q3": 932.435,
+        "min": 932.435,
+        "max": 932.435
+      },
+      "avg_detour_ratio": {
+        "median": 0.93,
+        "q1": 0.93,
+        "q3": 0.93,
+        "min": 0.93,
+        "max": 0.93
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.622,
+        "q1": 2.622,
+        "q3": 2.622,
+        "min": 2.622,
+        "max": 2.622
+      }
+    },
+    {
+      "id": "l8_4l_cam_hm01b0",
+      "lesson": 8,
+      "name": "SparkFun Camera Board HM01B0",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 78.0,
+        "q1": 78.0,
+        "q3": 78.0,
+        "min": 78.0,
+        "max": 78.0
+      },
+      "wirelength_mm": {
+        "median": 438.624,
+        "q1": 438.624,
+        "q3": 438.624,
+        "min": 438.624,
+        "max": 438.624
+      },
+      "avg_detour_ratio": {
+        "median": 1.003,
+        "q1": 1.003,
+        "q3": 1.003,
+        "min": 1.003,
+        "max": 1.003
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.607,
+        "q1": 2.607,
+        "q3": 2.607,
+        "min": 2.607,
+        "max": 2.607
+      }
+    },
+    {
+      "id": "l9_4l_imu_usbc",
+      "lesson": 9,
+      "name": "SparkFun IM19 IMU Breakout",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 133.0,
+        "q1": 133.0,
+        "q3": 133.0,
+        "min": 133.0,
+        "max": 133.0
+      },
+      "wirelength_mm": {
+        "median": 871.697,
+        "q1": 871.697,
+        "q3": 871.697,
+        "min": 871.697,
+        "max": 871.697
+      },
+      "avg_detour_ratio": {
+        "median": 1.083,
+        "q1": 1.083,
+        "q3": 1.083,
+        "min": 1.083,
+        "max": 1.083
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.757,
+        "q1": 2.757,
+        "q3": 2.757,
+        "min": 2.757,
+        "max": 2.757
+      }
+    },
+    {
+      "id": "l10_4l_gnss_m8q",
+      "lesson": 10,
+      "name": "SparkFun Qwiic GNSS SAM-M8Q",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 71.0,
+        "q1": 71.0,
+        "q3": 71.0,
+        "min": 71.0,
+        "max": 71.0
+      },
+      "wirelength_mm": {
+        "median": 456.4,
+        "q1": 456.4,
+        "q3": 456.4,
+        "min": 456.4,
+        "max": 456.4
+      },
+      "avg_detour_ratio": {
+        "median": 1.31,
+        "q1": 1.31,
+        "q3": 1.31,
+        "min": 1.31,
+        "max": 1.31
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.636,
+        "q1": 2.636,
+        "q3": 2.636,
+        "min": 2.636,
+        "max": 2.636
+      }
+    },
+    {
+      "id": "l11_4l_stepper_qfn",
+      "lesson": 11,
+      "name": "SparkFun Stepper Motor Breakout TC78H670FTG",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 33.0,
+        "q1": 33.0,
+        "q3": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "wirelength_mm": {
+        "median": 137.673,
+        "q1": 137.673,
+        "q3": 137.673,
+        "min": 137.673,
+        "max": 137.673
+      },
+      "avg_detour_ratio": {
+        "median": 0.972,
+        "q1": 0.972,
+        "q3": 0.972,
+        "min": 0.972,
+        "max": 0.972
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 2.605,
+        "q1": 2.605,
+        "q3": 2.605,
+        "min": 2.605,
+        "max": 2.605
+      }
+    },
+    {
+      "id": "l12_6l_lpddr4_testbed",
+      "lesson": 12,
+      "name": "Antmicro LPDDR4 Testbed",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 248.0,
+        "q1": 248.0,
+        "q3": 248.0,
+        "min": 248.0,
+        "max": 248.0
+      },
+      "wirelength_mm": {
+        "median": 957.242,
+        "q1": 957.242,
+        "q3": 957.242,
+        "min": 957.242,
+        "max": 957.242
+      },
+      "avg_detour_ratio": {
+        "median": 1.135,
+        "q1": 1.135,
+        "q3": 1.135,
+        "min": 1.135,
+        "max": 1.135
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 4.389,
+        "q1": 4.389,
+        "q3": 4.389,
+        "min": 4.389,
+        "max": 4.389
+      }
+    },
+    {
+      "id": "l13_6l_xrp_controller",
+      "lesson": 13,
+      "name": "SparkFun XRP Controller",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 510.0,
+        "q1": 510.0,
+        "q3": 510.0,
+        "min": 510.0,
+        "max": 510.0
+      },
+      "wirelength_mm": {
+        "median": 2979.993,
+        "q1": 2979.993,
+        "q3": 2979.993,
+        "min": 2979.993,
+        "max": 2979.993
+      },
+      "avg_detour_ratio": {
+        "median": 1.035,
+        "q1": 1.035,
+        "q3": 1.035,
+        "min": 1.035,
+        "max": 1.035
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 11.813,
+        "q1": 11.813,
+        "q3": 11.813,
+        "min": 11.813,
+        "max": 11.813
+      }
+    },
+    {
+      "id": "l14_4l_pico_ice",
+      "lesson": 14,
+      "name": "tinyVision.ai pico-ice (Rev3)",
+      "runs": 1,
+      "gate_passes": 1,
+      "gate_pass_rate": 1.0,
+      "vias": {
+        "median": 189.0,
+        "q1": 189.0,
+        "q3": 189.0,
+        "min": 189.0,
+        "max": 189.0
+      },
+      "wirelength_mm": {
+        "median": 2289.379,
+        "q1": 2289.379,
+        "q3": 2289.379,
+        "min": 2289.379,
+        "max": 2289.379
+      },
+      "avg_detour_ratio": {
+        "median": 1.147,
+        "q1": 1.147,
+        "q3": 1.147,
+        "min": 1.147,
+        "max": 1.147
+      },
+      "unconnected": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fatal_drc": {
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "elapsed_s": {
+        "median": 4.741,
+        "q1": 4.741,
+        "q3": 4.741,
+        "min": 4.741,
+        "max": 4.741
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "l1_2l_sensor",
+      "lesson": 1,
+      "name": "SparkFun Qwiic IMU BMI330",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "7391c03678bb8c54af22a84d608ae1b57c57e6d0",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 2,
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          25.5,
+          25.5
+        ],
+        "footprint_count": 63,
+        "pad_count": 68,
+        "net_count": 23,
+        "track_count": 152,
+        "tracks_by_layer": {
+          "F.Cu": 101,
+          "B.Cu": 51
+        },
+        "total_track_length_mm": 214.036,
+        "via_count": 30,
+        "via_dispersion_mm": 1.655,
+        "zone_count": 1,
+        "routed_multi_pin_nets": 14,
+        "avg_detour_ratio": 1.079,
+        "p95_detour_ratio": 1.581,
+        "min_track_width_mm": 0.1524,
+        "max_track_width_mm": 0.4064,
+        "wide_track_length_mm": 40.189,
+        "min_via_diameter_mm": 0.56,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 5
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 504
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "two_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.127,
+          "min_clearance_mm": 0.127,
+          "min_via_drill_mm": 0.3,
+          "min_via_diameter_mm": 0.45
+        },
+        "default_netclass_clearance_mm": 0.1524,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1524,
+          "via_diameter": 0.56,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.449
+    },
+    {
+      "id": "l2_dcdc_power",
+      "lesson": 2,
+      "name": "Smart Battery Charger (Buck Power)",
+      "queue": "compact",
+      "license": "MIT",
+      "commit_sha": "088423a0ccbd655d4d4182f2960aa5fbd46abeda",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 2,
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          54.939,
+          30.073
+        ],
+        "footprint_count": 27,
+        "pad_count": 67,
+        "net_count": 17,
+        "track_count": 195,
+        "tracks_by_layer": {
+          "F.Cu": 162,
+          "B.Cu": 33
+        },
+        "total_track_length_mm": 495.587,
+        "via_count": 26,
+        "via_dispersion_mm": 3.26,
+        "zone_count": 1,
+        "routed_multi_pin_nets": 15,
+        "avg_detour_ratio": 1.228,
+        "p95_detour_ratio": 1.726,
+        "min_track_width_mm": 0.2,
+        "max_track_width_mm": 1.0,
+        "wide_track_length_mm": 170.428,
+        "min_via_diameter_mm": 0.6,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 0
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 499
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "two_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.127,
+          "min_clearance_mm": 0.127,
+          "min_via_drill_mm": 0.3,
+          "min_via_diameter_mm": 0.45
+        },
+        "default_netclass_clearance_mm": 0.2,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.2,
+          "via_diameter": 0.6,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.436
+    },
+    {
+      "id": "l3_4l_mcu_qfn",
+      "lesson": 3,
+      "name": "SparkFun Thing Plus ESP32-S3",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "c9fc69fc1d79e1f3e45f7f2e50d5e357b4dd9242",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu - GND",
+          "In2.Cu -3V3",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          22.96,
+          58.52
+        ],
+        "footprint_count": 139,
+        "pad_count": 272,
+        "net_count": 73,
+        "track_count": 800,
+        "tracks_by_layer": {
+          "F.Cu": 491,
+          "In1.Cu - GND": 9,
+          "In2.Cu -3V3": 18,
+          "B.Cu": 282
+        },
+        "total_track_length_mm": 1442.678,
+        "via_count": 130,
+        "via_dispersion_mm": 1.589,
+        "zone_count": 3,
+        "routed_multi_pin_nets": 53,
+        "avg_detour_ratio": 1.112,
+        "p95_detour_ratio": 1.629,
+        "min_track_width_mm": 0.1524,
+        "max_track_width_mm": 0.4064,
+        "wide_track_length_mm": 276.202,
+        "min_via_diameter_mm": 0.56,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 1
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 500
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1524,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1524,
+          "via_diameter": 0.56,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 3.416
+    },
+    {
+      "id": "l4_dense_interface",
+      "lesson": 4,
+      "name": "SparkFun Particulate Matter Sensor Breakout BMV080",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "9b743ece12fa7d6a445bf179f87f604dbc85621a",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 2,
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          24.18,
+          12.75
+        ],
+        "footprint_count": 55,
+        "pad_count": 64,
+        "net_count": 17,
+        "track_count": 177,
+        "tracks_by_layer": {
+          "F.Cu": 83,
+          "B.Cu": 94
+        },
+        "total_track_length_mm": 179.092,
+        "via_count": 60,
+        "via_dispersion_mm": 1.429,
+        "zone_count": 1,
+        "routed_multi_pin_nets": 13,
+        "avg_detour_ratio": 1.125,
+        "p95_detour_ratio": 2.04,
+        "min_track_width_mm": 0.2,
+        "max_track_width_mm": 0.508,
+        "wide_track_length_mm": 18.537,
+        "min_via_diameter_mm": 0.6,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 1,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 29
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 529
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "two_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.127,
+          "min_clearance_mm": 0.127,
+          "min_via_drill_mm": 0.3,
+          "min_via_diameter_mm": 0.45
+        },
+        "default_netclass_clearance_mm": 0.2,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.2,
+          "via_diameter": 0.6,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.471
+    },
+    {
+      "id": "l5_4l_usbc_power",
+      "lesson": 5,
+      "name": "Antmicro USB-C Power Adapter",
+      "queue": "compact",
+      "license": "Apache-2.0",
+      "commit_sha": "4d3e9e289a294f7953bf48dde6c96af8327a0611",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          21.936,
+          52.531
+        ],
+        "footprint_count": 124,
+        "pad_count": 351,
+        "net_count": 71,
+        "track_count": 600,
+        "tracks_by_layer": {
+          "F.Cu": 351,
+          "In1.Cu": 0,
+          "In2.Cu": 12,
+          "B.Cu": 237
+        },
+        "total_track_length_mm": 437.651,
+        "via_count": 229,
+        "via_dispersion_mm": 0.909,
+        "zone_count": 34,
+        "routed_multi_pin_nets": 57,
+        "avg_detour_ratio": 0.955,
+        "p95_detour_ratio": 1.398,
+        "min_track_width_mm": 0.125,
+        "max_track_width_mm": 1.5,
+        "wide_track_length_mm": 66.154,
+        "min_via_diameter_mm": 0.45,
+        "min_via_drill_mm": 0.2
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 11,
+        "kicad_footprint_intrinsic_by_type": {
+          "hole_clearance": 4,
+          "items_not_allowed": 1,
+          "pth_inside_courtyard": 1,
+          "npth_inside_courtyard": 2,
+          "copper_edge_clearance": 2,
+          "padstack": 1
+        },
+        "kicad_silkscreen_drc": 33,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 134
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 677
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.125,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.125,
+          "via_diameter": 0.45,
+          "via_drill": 0.2
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 3.737
+    },
+    {
+      "id": "l6_4l_audio_qfn",
+      "lesson": 6,
+      "name": "SparkFun Audio Player Breakout MY1690X-16S",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "49d66d63eb43105b7dbe437cc9299c637c69c61d",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "L2.Cu",
+          "L3.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          25.5,
+          25.5
+        ],
+        "footprint_count": 74,
+        "pad_count": 130,
+        "net_count": 40,
+        "track_count": 254,
+        "tracks_by_layer": {
+          "F.Cu": 145,
+          "L2.Cu": 8,
+          "L3.Cu": 0,
+          "B.Cu": 101
+        },
+        "total_track_length_mm": 351.328,
+        "via_count": 66,
+        "via_dispersion_mm": 1.796,
+        "zone_count": 4,
+        "routed_multi_pin_nets": 28,
+        "avg_detour_ratio": 1.113,
+        "p95_detour_ratio": 1.635,
+        "min_track_width_mm": 0.2464,
+        "max_track_width_mm": 0.5588,
+        "wide_track_length_mm": 53.663,
+        "min_via_diameter_mm": 0.56,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 1,
+        "kicad_footprint_intrinsic_by_type": {
+          "items_not_allowed": 1
+        },
+        "kicad_silkscreen_drc": 2,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 6
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 511
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1524,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.2464,
+          "via_diameter": 0.56,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.633
+    },
+    {
+      "id": "l7_4l_touch_bga",
+      "lesson": 7,
+      "name": "SparkFun Red Vision Touch Display for RedBoard",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "6c86b9eb2ebfea38bdfdea1b9eca599980aadb75",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          59.79,
+          53.44
+        ],
+        "footprint_count": 115,
+        "pad_count": 139,
+        "net_count": 51,
+        "track_count": 281,
+        "tracks_by_layer": {
+          "F.Cu": 191,
+          "In1.Cu": 0,
+          "In2.Cu": 0,
+          "B.Cu": 90
+        },
+        "total_track_length_mm": 932.435,
+        "via_count": 90,
+        "via_dispersion_mm": 1.931,
+        "zone_count": 2,
+        "routed_multi_pin_nets": 36,
+        "avg_detour_ratio": 0.93,
+        "p95_detour_ratio": 1.246,
+        "min_track_width_mm": 0.254,
+        "max_track_width_mm": 0.254,
+        "wide_track_length_mm": 0.0,
+        "min_via_diameter_mm": 0.56,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 54
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 551
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1778,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.254,
+          "via_diameter": 0.56,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.622
+    },
+    {
+      "id": "l8_4l_cam_hm01b0",
+      "lesson": 8,
+      "name": "SparkFun Camera Board HM01B0",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "6c86b9eb2ebfea38bdfdea1b9eca599980aadb75",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          22.96,
+          35.66
+        ],
+        "footprint_count": 115,
+        "pad_count": 131,
+        "net_count": 34,
+        "track_count": 227,
+        "tracks_by_layer": {
+          "F.Cu": 160,
+          "In1.Cu": 0,
+          "In2.Cu": 0,
+          "B.Cu": 67
+        },
+        "total_track_length_mm": 438.624,
+        "via_count": 78,
+        "via_dispersion_mm": 1.309,
+        "zone_count": 2,
+        "routed_multi_pin_nets": 31,
+        "avg_detour_ratio": 1.003,
+        "p95_detour_ratio": 1.316,
+        "min_track_width_mm": 0.127,
+        "max_track_width_mm": 0.254,
+        "wide_track_length_mm": 0.0,
+        "min_via_diameter_mm": 0.45,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 5
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 506
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.127,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.127,
+          "via_diameter": 0.45,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.607
+    },
+    {
+      "id": "l9_4l_imu_usbc",
+      "lesson": 9,
+      "name": "SparkFun IM19 IMU Breakout",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "737e839d56eea008e9384671d627ffc37a429b53",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          43.28,
+          43.28
+        ],
+        "footprint_count": 122,
+        "pad_count": 203,
+        "net_count": 61,
+        "track_count": 397,
+        "tracks_by_layer": {
+          "F.Cu": 288,
+          "In1.Cu": 1,
+          "In2.Cu": 18,
+          "B.Cu": 90
+        },
+        "total_track_length_mm": 871.697,
+        "via_count": 133,
+        "via_dispersion_mm": 1.412,
+        "zone_count": 4,
+        "routed_multi_pin_nets": 32,
+        "avg_detour_ratio": 1.083,
+        "p95_detour_ratio": 1.503,
+        "min_track_width_mm": 0.1778,
+        "max_track_width_mm": 0.5588,
+        "wide_track_length_mm": 155.709,
+        "min_via_diameter_mm": 0.6096,
+        "min_via_drill_mm": 0.3048
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 56
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 554
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1524,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1778,
+          "via_diameter": 0.6096,
+          "via_drill": 0.3048
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.757
+    },
+    {
+      "id": "l10_4l_gnss_m8q",
+      "lesson": 10,
+      "name": "SparkFun Qwiic GNSS SAM-M8Q",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "4c45d55c12864c7c771554039bac3d1ebb3cde6d",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          25.5,
+          25.5
+        ],
+        "footprint_count": 73,
+        "pad_count": 224,
+        "net_count": 46,
+        "track_count": 334,
+        "tracks_by_layer": {
+          "F.Cu": 216,
+          "In1.Cu": 35,
+          "In2.Cu": 0,
+          "B.Cu": 83
+        },
+        "total_track_length_mm": 456.4,
+        "via_count": 71,
+        "via_dispersion_mm": 1.583,
+        "zone_count": 2,
+        "routed_multi_pin_nets": 29,
+        "avg_detour_ratio": 1.31,
+        "p95_detour_ratio": 2.365,
+        "min_track_width_mm": 0.1778,
+        "max_track_width_mm": 0.4064,
+        "wide_track_length_mm": 21.378,
+        "min_via_diameter_mm": 0.56,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 8,
+        "kicad_footprint_intrinsic_by_type": {
+          "hole_clearance": 6,
+          "shorting_items": 2
+        },
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 12
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 519
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1524,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1778,
+          "via_diameter": 0.56,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.636
+    },
+    {
+      "id": "l11_4l_stepper_qfn",
+      "lesson": 11,
+      "name": "SparkFun Stepper Motor Breakout TC78H670FTG",
+      "queue": "compact",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "587d14fab8a6ee2b3d85b6370ba245532eacd424",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          15.34,
+          20.42
+        ],
+        "footprint_count": 44,
+        "pad_count": 62,
+        "net_count": 18,
+        "track_count": 108,
+        "tracks_by_layer": {
+          "F.Cu": 71,
+          "In1.Cu": 0,
+          "In2.Cu": 0,
+          "B.Cu": 37
+        },
+        "total_track_length_mm": 137.673,
+        "via_count": 33,
+        "via_dispersion_mm": 1.391,
+        "zone_count": 9,
+        "routed_multi_pin_nets": 12,
+        "avg_detour_ratio": 0.972,
+        "p95_detour_ratio": 1.255,
+        "min_track_width_mm": 0.25,
+        "max_track_width_mm": 1.016,
+        "wide_track_length_mm": 15.38,
+        "min_via_diameter_mm": 0.6096,
+        "min_via_drill_mm": 0.3048
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 3
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 503
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.2,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.25,
+          "via_diameter": 0.6096,
+          "via_drill": 0.3048
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 2.605
+    },
+    {
+      "id": "l12_6l_lpddr4_testbed",
+      "lesson": 12,
+      "name": "Antmicro LPDDR4 Testbed",
+      "queue": "large",
+      "license": "Apache-2.0",
+      "commit_sha": "93e67cfc3f267443d9b637073688457e8f5c1f91",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 6,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          69.75,
+          30.15
+        ],
+        "footprint_count": 68,
+        "pad_count": 677,
+        "net_count": 262,
+        "track_count": 1498,
+        "tracks_by_layer": {
+          "F.Cu": 580,
+          "In1.Cu": 0,
+          "In2.Cu": 502,
+          "In3.Cu": 0,
+          "In4.Cu": 39,
+          "B.Cu": 377
+        },
+        "total_track_length_mm": 957.242,
+        "via_count": 248,
+        "via_dispersion_mm": 0.854,
+        "zone_count": 15,
+        "routed_multi_pin_nets": 57,
+        "avg_detour_ratio": 1.135,
+        "p95_detour_ratio": 1.607,
+        "min_track_width_mm": 0.1,
+        "max_track_width_mm": 0.2,
+        "wide_track_length_mm": 0.0,
+        "min_via_diameter_mm": 0.4,
+        "min_via_drill_mm": 0.15
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 0
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 504
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.1,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1,
+          "via_diameter": 0.4,
+          "via_drill": 0.15
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 4.389
+    },
+    {
+      "id": "l13_6l_xrp_controller",
+      "lesson": 13,
+      "name": "SparkFun XRP Controller",
+      "queue": "large",
+      "license": "CC-BY-SA-4.0 (Hardware) / MIT (Code)",
+      "commit_sha": "86c4cd7fbc40c49308ec9d28007809906f18eec3",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 6,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          63.6,
+          54.075
+        ],
+        "footprint_count": 387,
+        "pad_count": 683,
+        "net_count": 160,
+        "track_count": 1630,
+        "tracks_by_layer": {
+          "F.Cu": 976,
+          "In1.Cu": 0,
+          "In2.Cu": 18,
+          "In3.Cu": 0,
+          "In4.Cu": 0,
+          "B.Cu": 636
+        },
+        "total_track_length_mm": 2979.993,
+        "via_count": 510,
+        "via_dispersion_mm": 0.969,
+        "zone_count": 57,
+        "routed_multi_pin_nets": 127,
+        "avg_detour_ratio": 1.035,
+        "p95_detour_ratio": 1.427,
+        "min_track_width_mm": 0.127,
+        "max_track_width_mm": 0.508,
+        "wide_track_length_mm": 68.82,
+        "min_via_diameter_mm": 0.45,
+        "min_via_drill_mm": 0.3
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 0,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 0
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 499
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.127,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.127,
+          "via_diameter": 0.45,
+          "via_drill": 0.3
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 11.813
+    },
+    {
+      "id": "l14_4l_pico_ice",
+      "lesson": 14,
+      "name": "tinyVision.ai pico-ice (Rev3)",
+      "queue": "large",
+      "license": "MIT",
+      "commit_sha": "00e13360969d01fbb9663e4ea17f723c1a8e8400",
+      "runner": "oracle",
+      "mode": "oracle",
+      "seed": null,
+      "has_pro": true,
+      "has_dru": false,
+      "metrics": {
+        "layer_count": 4,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "board_size_mm": [
+          22.988,
+          61.087
+        ],
+        "footprint_count": 101,
+        "pad_count": 455,
+        "net_count": 98,
+        "track_count": 1689,
+        "tracks_by_layer": {
+          "F.Cu": 787,
+          "In1.Cu": 11,
+          "In2.Cu": 273,
+          "B.Cu": 618
+        },
+        "total_track_length_mm": 2289.379,
+        "via_count": 189,
+        "via_dispersion_mm": 1.211,
+        "zone_count": 9,
+        "routed_multi_pin_nets": 95,
+        "avg_detour_ratio": 1.147,
+        "p95_detour_ratio": 1.65,
+        "min_track_width_mm": 0.1524,
+        "max_track_width_mm": 1.016,
+        "wide_track_length_mm": 150.217,
+        "min_via_diameter_mm": 0.508,
+        "min_via_drill_mm": 0.254
+      },
+      "drc": {
+        "kicad_unconnected": 0,
+        "kicad_fatal_routing_drc": 0,
+        "kicad_fatal_by_type": {},
+        "kicad_footprint_intrinsic_drc": 0,
+        "kicad_footprint_intrinsic_by_type": {},
+        "kicad_silkscreen_drc": 17,
+        "kicad_dangling_drc": 0,
+        "kicad_other_non_routing_drc": 98
+      },
+      "dru_canary": {
+        "dru_compiled": true,
+        "canary_hits": 499,
+        "total_canary_violations": 612
+      },
+      "gate_passed": true,
+      "jlc_dfm": {
+        "profile": "jlc_standard",
+        "tier": "multi_layer",
+        "thresholds_mm": {
+          "min_track_width_mm": 0.09,
+          "min_clearance_mm": 0.09,
+          "min_via_drill_mm": 0.15,
+          "min_via_diameter_mm": 0.3
+        },
+        "default_netclass_clearance_mm": 0.127,
+        "clearance_below_jlc_default": false,
+        "min_observed_mm": {
+          "track_width": 0.1524,
+          "via_diameter": 0.508,
+          "via_drill": 0.254
+        },
+        "below_standard_counts": {
+          "tracks": 0,
+          "via_diameter": 0,
+          "via_drill": 0
+        },
+        "jlc_standard_ready": true
+      },
+      "elapsed_s": 4.741
+    }
+  ]
+}

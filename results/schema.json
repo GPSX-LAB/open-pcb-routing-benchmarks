@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open PCB Routing Benchmark Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "kicad_version",
+    "host_platform",
+    "runner",
+    "mode",
+    "board_count",
+    "total_runs",
+    "gate_passes",
+    "gate_pass_rate",
+    "board_summaries",
+    "runs"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generated_at_utc": { "type": "string" },
+    "kicad_version": { "type": "string" },
+    "host_platform": { "type": "string" },
+    "runner": { "type": "string" },
+    "mode": { "enum": ["oracle", "s1", "s2"] },
+    "queue": { "enum": ["compact", "large", "all", "single"] },
+    "fab_profile": { "enum": ["jlc", "none"] },
+    "seeds": { "type": "integer", "minimum": 1 },
+    "board_count": { "type": "integer", "minimum": 1 },
+    "total_runs": { "type": "integer", "minimum": 1 },
+    "gate_passes": { "type": "integer", "minimum": 0 },
+    "gate_pass_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "board_summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lesson", "name", "runs", "gate_passes", "gate_pass_rate"]
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lesson", "mode", "gate_passed", "elapsed_s"],
+        "properties": {
+          "gate_passed": { "type": "boolean" },
+          "metrics": { "type": "object" },
+          "drc": {
+            "type": "object",
+            "required": [
+              "kicad_unconnected",
+              "kicad_fatal_routing_drc",
+              "kicad_footprint_intrinsic_drc",
+              "kicad_silkscreen_drc",
+              "kicad_dangling_drc"
+            ]
+          },
+          "dru_canary": {
+            "type": "object",
+            "required": ["dru_compiled"]
+          }
+        }
+      }
+    }
+  }
+}

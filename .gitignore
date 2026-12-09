@@ -1,0 +1,9 @@
+.oss_cache/
+__pycache__/
+*.pyc
+.DS_Store
+work/
+tmp/
+*.log
+.env*
+renders/
