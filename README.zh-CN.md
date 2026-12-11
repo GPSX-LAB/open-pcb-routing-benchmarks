@@ -1,8 +1,8 @@
 # <img src="./docs/assets/logo-spider.svg" width="44" height="44" align="absmiddle" alt="Open PCB Routing Benchmarks Logo" /> Open PCB Routing Benchmarks
 
-[English](./README.md) · [这是什么](#这是什么) · [它能做什么](#它能做什么) · [实板效果展示](#实板效果与开发过程产物) · [14 块板基线成绩](#14-块开源板实测基线kicad-1006) · [快速开始](#快速开始)
+[English](./README.md) · [项目是什么](#项目是什么) · [有什么用](#有什么用) · [能实现什么](#能实现什么) · [目前实现了什么](#目前实现了什么) · [实板效果与过程产物](#实板效果与开发过程产物) · [14 块板实测基线](#14-块开源板实测基线kicad-1006) · [快速开始](#快速开始)
 
-![Open PCB Routing Benchmarks — 开源 PCB 自动布线公平基准测试](./docs/assets/benchmark-banner-zh.svg)
+![Open PCB Routing Benchmarks 开源 PCB 自动布线公平基准测试](./docs/assets/benchmark-banner-zh.svg)
 
 <p align="center">
   <a href="https://www.kicad.org/"><img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10.0.6%20裁判-374151?style=for-the-badge&logo=kicad&logoColor=white&labelColor=111827"></a>
@@ -12,43 +12,45 @@
   <a href="https://gpsx.io"><img alt="GPSX LAB" src="https://img.shields.io/badge/GPSX%20LAB-gpsx.io-2563eb?style=for-the-badge&labelColor=111827"></a>
 </p>
 
----
+## 项目是什么
 
-## 这是什么？
-
-可以把 **Open PCB Routing Benchmarks** 看作一套**面向 PCB 自动布线工具的“标准化驾照考场”**。
-
-市面上很多布线测试只跑虚拟网格小方块，看不出真实打样能不能过关。本仓库直接选取 **14 块真实可生产的开源 KiCad 电路板**（覆盖 2 层、4 层和 6 层），统一交给 **KiCad 10 官方质检工具（`kicad-cli pcb drc`）** 当中立裁判，让不同的自动布线器站在同一条起跑线上比成绩。
+**Open PCB Routing Benchmarks** 是一套中立的 PCB 自动布线实板基准库。它收集了 **14 块真实可打样的开源 KiCad 电路板**（覆盖 2 层、4 层和 6 层），统一用 **KiCad 10 官方 DRC（`kicad-cli pcb drc`）** 当裁判，让不同布线器在同一套标准下对比结果。
 
 ---
 
-## 它能做什么？
+## 有什么用
 
-| 你是谁 | 你能用它做什么 | 你能直接拿到什么结果 |
+很多布线工具只展示简化网格或挑过的双层小板成绩，看不出放到真实工程里能不能顺利打样。实际电路板有 BGA 逃逸、内电分割和严格的生产线距规则。本仓库锁定 14 块真实开源板和原厂设计规则，避免测试过程中悄悄放宽线距换取通过。
+
+---
+
+## 能实现什么
+
+| 角色 | 能用它做什么 | 直接拿到什么结果 |
 | :--- | :--- | :--- |
-| **硬件工程师** | 把 [FreeRouting](https://github.com/freerouting/freerouting)、[TraceForge](https://github.com/GPSX-LAB/traceforge) 或其他布线工具拉到同一批真实板上，直接和人类工程师原板对比。 | 一眼看懂的通过/失败报告（零短路、零飞线未连、是否满足嘉立创工艺），以及**隐藏地铜的逐层清晰看图**。 |
-| **自动布线 / EDA 开发者** | 跑两种贴近实战的考试模式：**`S1`（局部拥堵区挖空重布）** 和 **`S2`（元件摆位不变、整板清空重布）**。 | 可复现的 JSON 成绩单：总走线长度、过孔数量、绕行率、以及实际耗时。 |
-| **AI / 算法研究者** | 按 [`runners/contract.md`](./runners/contract.md) 用一条命令接入自己的求解器，无需重写 KiCad 解析与质检代码。 | 内置防作弊保护：裁判在打分前会**强制恢复原厂 `.kicad_pro` / `.kicad_dru` 规则**，杜绝“偷偷放宽线距换取通过”。 |
+| **硬件工程师** | 把 [FreeRouting](https://github.com/freerouting/freerouting)、[TraceForge](https://github.com/GPSX-LAB/traceforge) 或其他布线工具放到同一批真实板上，直接对比人类原板。 | 明确的通过/失败结论（零短路、零未连飞线、是否过嘉立创工艺），以及隐藏地铜的逐层清晰看图。 |
+| **自动布线 / EDA 开发者** | 在两种实战任务下跑分：**`S1`（局部拥堵区挖空重布）** 与 **`S2`（元件摆位不变、全板清空重布）**。 | 可复现的 JSON 指标：总走线长度、过孔数、绕行率与实际耗时。 |
+| **AI / 算法研究者** | 按 [`runners/contract.md`](./runners/contract.md) 接入自己的求解器命令，不用重写 KiCad 解析与质检脚本。 | 防作弊规则保护：裁判在打分前会强制恢复原厂 `.kicad_pro` 与 `.kicad_dru` 文件。 |
 
 ---
 
-## 目前做到了什么？
+## 目前实现了什么
 
-- **14/14 人类原板全量实测通过**：已在 KiCad `10.0.6`（`Darwin arm64`）上对全部 14 块原板完成端到端体检——`0` 致命布线违规、`0` 未连接飞线、`14/14` 满足嘉立创（JLCPCB）标准工艺门槛，且 `14/14` 通过 `99 mm` 规则编译金丝雀自检（[`results/oracle_baseline.json`](./results/oracle_baseline.json)）。
-- **四类运行器开箱即用**：内置 **人类原板基线**（`oracle_runner.py`）、**FreeRouting**（`freerouting_runner.py`）、**TraceForge**（`traceforge_runner.py`）以及任意第三方命令行的 `--runner custom` 接入接口。
-- **自动化测试全部通过（`5/5`）**：语料清单完整性、DRC 违规分类、`S1`/`S2` 剥铜不变量、运行器自检及 KiCad 10 金丝雀实测均已通过 [`tests/test_judge_unit.py`](./tests/test_judge_unit.py) 验证。
+- **14/14 人类原板实测通过**：已在 KiCad `10.0.6`（`Darwin arm64`）上完成全部 14 块原板测试。结果显示 `0` 致命违规、`0` 未连飞线、`14/14` 符合嘉立创（JLCPCB）标准工艺，且全部通过 `99 mm` 规则编译金丝雀自检（[`results/oracle_baseline.json`](./results/oracle_baseline.json)）。
+- **内置四类运行器接口**：包含 **人类原板基线**（`oracle_runner.py`）、**FreeRouting**（`freerouting_runner.py`）、**TraceForge**（`traceforge_runner.py`）和通用命令行接口 `--runner custom`。
+- **自动化裁判自检（`tests/test_judge_unit.py`）**：共含 `5` 项测试，覆盖清单完整性、DRC 违规分类、结果 Schema 与运行器参数（无 `.oss_cache` 时离线通过 `4` 项；运行 `fetch_corpus.py` 拉取语料后同步跑通 `l1_2l_sensor` `S1`/`S2` 与 `99 mm` 金丝雀集成检查）。
 
-> **客观边界说明**：本仓库只公开中立的 KiCad 10 裁判套件、14 板锁版本清单与实测基线数据；第三方选手（如 `freerouting.jar` 或外部 TraceForge 安装包）需由使用者自备，本仓库不打包第三方布线器可执行文件或 Java 包。
+> **使用边界**：本仓库只提供中立的 KiCad 10 裁判工具、14 板锁版本清单与人类原板基线数据。参与对比的外部布线器（如 `freerouting.jar` 或 TraceForge 安装包）需由使用者自行准备，仓库内不打包第三方程序。
 
 ---
 
 ## 实板效果与开发过程产物
 
-以下图片均由裁判工具导出，为了看清每一根走线、过孔和潜在断点，已隐藏大面积地铜铺铜（`GROUND HIDDEN`）：
+以下图片均由裁判脚本导出，已隐藏大面积地铜铺铜（`GROUND HIDDEN`），方便看清每根走线、过孔与潜在断点：
 
 ### 1. 四层 ESP32-S3 开发板布线演进（`l3_4l_mcu_qfn` · 顶层 `F.Cu`）
 
-展示从开发过程中的“总线骨架阶段”，到整板自动重布（`S2`）完成，再到人类原板对照的直观对比：
+从开发过程里的关键总线骨架阶段，到自动整板重布（`S2`）完成，再到人类工程师原板对照：
 
 | 过程产物：关键总线骨架 | 自动整板重布结果（`S2 After`） | 人类工程师原板（`Oracle`） |
 | :---: | :---: | :---: |
@@ -57,39 +59,39 @@
 
 ### 2. 紧凑型双层传感器板对照（`l1_2l_sensor` · 顶层 `F.Cu`）
 
-25.5 × 25.5 mm 紧凑 2 层板（`SparkFun Qwiic IMU BMI330`）人类原板与自动重布 `S2` 对比：
+`25.5 × 25.5 mm` 紧凑 2 层板（`SparkFun Qwiic IMU BMI330`）人类原板与自动重布 `S2` 对比：
 
 | 人类工程师原板（`Oracle`） | 自动整板重布结果（`S2 After`） |
 | :---: | :---: |
 | <img src="./docs/assets/showcase/l1_2l_sensor_oracle_fcu.png" width="330" alt="BMI330 人类原板" /> | <img src="./docs/assets/showcase/l1_2l_sensor_auto_s2_fcu.png" width="330" alt="BMI330 自动重布结果" /> |
 | 顶层 `101` 段走线（全板 `152` 段） · `30` 过孔 | 顶层 `61` 段走线 · `19` 过孔（过孔与表层走线更精简） |
 
-### 3. 高难度六层板压力测试靶场（`queue: large` · 顶层 `F.Cu`）
+### 3. 高难度六层板测试靶场（`queue: large` · 顶层 `F.Cu`）
 
-用于检验高密度 BGA 逃逸与大板规模下的性能上限（避免只在 2 层简单小板上“刷高分”）：
+检验高密度 BGA 逃逸与大板规模下的真实表现，防止只在 2 层小板上取巧：
 
-| `l12_6l_lpddr4_testbed` — Antmicro LPDDR4 BGA 测试板（6 层） | `l13_6l_xrp_controller` — SparkFun XRP 机器人控制板（6 层） |
+| `l12_6l_lpddr4_testbed` · Antmicro LPDDR4 BGA 测试板（6 层） | `l13_6l_xrp_controller` · SparkFun XRP 机器人控制板（6 层） |
 | :---: | :---: |
 | <img src="./docs/assets/showcase/l12_6l_lpddr4_oracle_fcu.png" width="390" alt="Antmicro LPDDR4 6层板" /> | <img src="./docs/assets/showcase/l13_6l_xrp_oracle_fcu.png" width="360" alt="SparkFun XRP 6层控制板" /> |
 | `68` 封装 · `262` 网络 · `1498` 走线 · `248` 过孔 | `387` 封装 · `160` 网络 · `1630` 走线 · `510` 过孔 |
 
 ---
 
-## 评测怎么跑？
+## 评测流程
 
 ![Open PCB Routing Benchmarks 四步公平评测流程](./docs/assets/benchmark-workflow-zh.svg)
 
-1. **只存清单不拷原板**：`scripts/fetch_corpus.py` 按精确 Git Commit SHA 把 14 块上游开源工程拉取到被忽略目录 `.oss_cache/`，绝不混入未授权文件。
-2. **两种贴近真实开发的考题**：
-   - **`S1`（局部救急）**：只挖空一块高密度热点区域（`8–12 mm`），要求布线器在不破坏周边走线的前提下重新接通。
-   - **`S2`（整板重布）**：元件位置与铜区定义不变，清空全部非锁定走线与过孔后从头布通全板。
-3. **规则锁定 + 金丝雀探针防假绿灯**：裁判打分前先恢复原板 `.kicad_pro` 与 `.kicad_dru`，并用临时副本注入 `99 mm` 规则验证 KiCad 确实编译了规则文件（`dru_compiled == true`），避免“规则没生效却报 0 错误”。
+1. **只存清单不拷原板**：`scripts/fetch_corpus.py` 按精确 Git Commit SHA 将 14 块上游开源板拉取到被忽略目录 `.oss_cache/`，保持原始版权边界干净。
+2. **两种贴近实战的考题**：
+   - **`S1`（局部救急）**：挖空一块高密度热点区域（`8–12 mm`），要求布线器在不破坏周边走线的前提下重新接通。
+   - **`S2`（整板重布）**：元件位置与铜区定义不变，清空非锁定走线与过孔后从头布通全板。
+3. **规则锁定与金丝雀探针**：裁判打分前先恢复原板 `.kicad_pro` 与 `.kicad_dru`，并用临时副本注入 `99 mm` 规则验证 KiCad 确实编译了规则文件（`dru_compiled == true`），避免“规则未生效却报 0 错误”。
 
 ---
 
-## 14 块开源板实测基线（KiCad `10.0.6`）
+## 14 块开源板实测基线（KiCad 10.0.6）
 
-以下为本机（`Darwin arm64`，KiCad `10.0.6`）直接跑完 14 块未经修改的人类原板实测成绩（数据来源：[`results/oracle_baseline.json`](./results/oracle_baseline.json)）：
+以下为本机（`Darwin arm64`，KiCad `10.0.6`）实测 14 块未修改人类原板的成绩（数据来源：[`results/oracle_baseline.json`](./results/oracle_baseline.json)）：
 
 | 板卡 ID | 层数 | 队列 | 板卡名称 | 尺寸 (mm) | 元件 | 网络 | 走线数 | 过孔 | 总线长 (mm) | 致命 / 未连 | 嘉立创工艺 |
 | :--- | :---: | :---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
@@ -132,7 +134,7 @@ PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/C
 "$PY" tests/test_judge_unit.py
 ```
 
-### 3. 直接给任意一块已布好的板子打分
+### 3. 直接给已布好的板子打分
 
 ```bash
 "$PY" judge/kicad_judge.py \
@@ -165,11 +167,11 @@ export TRACEFORGE_BIN=/path/to/router-cli
 
 ## GPSX LAB 开源硬件工具链
 
-| 项目 | 定位与分工 | 核心能力 | 开源协议 |
+| 项目 | 定位 | 解决什么问题 | 协议 |
 | :--- | :--- | :--- | :---: |
-| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | 硬件概念定义与外观对齐 | 单一 `ProductSpec` JSON 联动 3D 外壳、手绘草图、PCB 空间干涉校验、屏幕 UX 模拟与离线 HTML 规格书。 | `MIT` |
-| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 布线适配与差分 DRC | 确定性 `pcbnew` 桥接、`JSON IR v1.0` 契约、`/tmp` 三件套安全暂存、丝印求解器与 `router-cli` 安装器。 | `MIT` |
-| **Open PCB Routing Benchmarks** *（本仓库）* | 中立 14 板布线公平基准 | 路由无关 KiCad 10 官方 DRC + `99 mm` 金丝雀裁判、`S1`/`S2` 考题、人类原板基线与通用选手接口。 | `MIT` |
+| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | 硬件前期方案对齐 | 改一次 `ProductSpec` JSON，同步更新 3D 外壳、工程草图、PCB 空间检查与屏幕预览，并导出单文件离线 HTML 规格书。 | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 布线桥接与核验 | 把 KiCad 电路板转成 `JSON IR v1.0`，安全暂存规则后写入布线结果，并用 `kicad-cli` DRC 逐项核对。 | `MIT` |
+| **Open PCB Routing Benchmarks** *（本仓库）* | 14 板中立布线评测 | 用 14 块真实开源 KiCad 板（2/4/6 层）和 KiCad 10 官方 DRC 给各类布线器公平打分，含 `99 mm` 金丝雀防作弊检查与 `S1`/`S2` 任务。 | `MIT` |
 
 ---
 
@@ -192,7 +194,7 @@ open-pcb-routing-benchmarks/
 ├── results/
 │   ├── schema.json                 # 评测输出 JSON Schema（v1.0）
 │   └── oracle_baseline.json        # 14 块板 KiCad 10.0.6 实测原板基线
-├── docs/assets/                    # 中英 Banner、流程图与实板过程产物 PNG
+├── docs/assets/                    # 蜘蛛 Logo、中英 Banner、流程图与实板过程产物 PNG
 ├── tests/test_judge_unit.py        # 单元测试与 KiCad 10 集成测试
 └── LICENSE                         # MIT 开源协议（GPSX LAB LLC）
 ```

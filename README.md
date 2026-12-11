@@ -1,8 +1,8 @@
 # <img src="./docs/assets/logo-spider.svg" width="44" height="44" align="absmiddle" alt="Open PCB Routing Benchmarks Logo" /> Open PCB Routing Benchmarks
 
-[中文](./README.zh-CN.md) · [What It Is](#what-is-this) · [What You Can Do](#what-can-you-do-with-it) · [Visual Proof](#visual-proof-real-boards--routing-artifacts) · [Verified Baseline](#14-board-verified-baseline-kicad-1006) · [Quick Start](#quick-start)
+[中文](./README.zh-CN.md) · [What It Is](#what-it-is) · [Why Use It](#why-use-it) · [What It Can Do](#what-it-can-do) · [What Is Working Today](#what-is-working-today) · [Visual Proof](#visual-proof-real-boards-and-routing-artifacts) · [Verified Baseline](#14-board-verified-baseline-kicad-1006) · [Quick Start](#quick-start)
 
-![Open PCB Routing Benchmarks — Fair Driving Test for PCB Auto-Routers](./docs/assets/benchmark-banner.svg)
+![Open PCB Routing Benchmarks Fair Evaluation Suite for PCB Auto-Routers](./docs/assets/benchmark-banner.svg)
 
 <p align="center">
   <a href="https://www.kicad.org/"><img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10.0.6%20Judge-374151?style=for-the-badge&logo=kicad&logoColor=white&labelColor=111827"></a>
@@ -12,82 +12,84 @@
   <a href="https://gpsx.io"><img alt="GPSX LAB" src="https://img.shields.io/badge/GPSX%20LAB-gpsx.io-2563eb?style=for-the-badge&labelColor=111827"></a>
 </p>
 
----
+## What It Is
 
-## What Is This?
-
-Think of **Open PCB Routing Benchmarks** as a **standardized driving test for PCB auto-routers**.
-
-Instead of testing routers on artificial grid puzzles or cherry-picked boards, it grades **any** PCB routing tool on **14 real, manufacturable open-source KiCad boards** (2-layer, 4-layer, and 6-layer) using **KiCad 10's own official manufacturing check** (`kicad-cli pcb drc`) as the single neutral referee.
+**Open PCB Routing Benchmarks** is an open, router-neutral test suite for PCB auto-routers. It evaluates **any** PCB routing tool on **14 real, manufacturable open-source KiCad boards** (2-layer, 4-layer, and 6-layer) using KiCad 10's official manufacturing check (`kicad-cli pcb drc`) as the sole referee.
 
 ---
 
-## What Can You Do With It?
+## Why Use It
+
+Many router demos only report results on synthetic grid puzzles or hand-picked 2-layer breakouts. Those numbers rarely show whether a tool handles real BGA escapes, split planes, tight keepouts, and factory clearance rules. This suite locks 14 upstream open-source boards and enforces their original `.kicad_pro` and `.kicad_dru` design rules so no contender can pass by loosening clearances.
+
+---
+
+## What It Can Do
 
 | Who You Are | What You Can Do | What You Get Out |
 | :--- | :--- | :--- |
-| **Hardware Engineer** | Compare [FreeRouting](https://github.com/freerouting/freerouting), [TraceForge](https://github.com/GPSX-LAB/traceforge), or a custom router against original human-routed boards on real designs. | Clear pass/fail scores (`0` shorts, `0` missing wires, JLCPCB factory-ready check) plus copper-only images you can inspect with your eyes. |
-| **Auto-Router / EDA Builder** | Run your engine on two realistic workloads: **`S1`** (fix a crowded local hotspot) and **`S2`** (reroute an entire board from scratch while keeping parts fixed). | Reproducible JSON metrics (wire length, via count, detour efficiency, wall-clock time) across 2L, 4L, and 6L boards. |
-| **AI / ML Researcher** | Plug in any solver CLI in 5 minutes via [`runners/contract.md`](./runners/contract.md) without writing KiCad boilerplate. | Automatic anti-cheat rule protection: original `.kicad_pro` and `.kicad_dru` rules are restored before grading so no solver can pass by loosening clearances. |
+| **Hardware Engineer** | Compare [FreeRouting](https://github.com/freerouting/freerouting), [TraceForge](https://github.com/GPSX-LAB/traceforge), or a custom router against human-routed reference boards on real designs. | Clear pass/fail scores (`0` shorts, `0` missing wires, JLCPCB factory-ready check) plus copper-only images for visual inspection. |
+| **Auto-Router / EDA Builder** | Test your engine on two practical workloads: **`S1`** (fix one crowded hotspot) and **`S2`** (reroute an entire board from scratch with parts fixed). | Reproducible JSON metrics (wire length, via count, detour efficiency, wall-clock time) across 2L, 4L, and 6L boards. |
+| **AI / ML Researcher** | Plug in any solver CLI via [`runners/contract.md`](./runners/contract.md) without writing KiCad boilerplate. | Rule-lock enforcement: original `.kicad_pro` and `.kicad_dru` files are restored before grading so clearance rules stay intact. |
 
 ---
 
-## What Has Been Verified So Far?
+## What Is Working Today
 
-- **14/14 Human Reference Boards Pass Cleanly**: Every board in [`manifest/corpus_manifest.yaml`](./manifest/corpus_manifest.yaml) was audited end-to-end with KiCad `10.0.6` (`Darwin arm64`) — `0` fatal routing errors, `0` missing connections, `14/14` JLCPCB standard DFM ready, and `14/14` verified by a `99 mm` rule-compilation sanity probe (`results/oracle_baseline.json`).
-- **Plug-and-Play Runner Adapters Included**: Ready-to-use adapters for **Human Oracle** (`runners/oracle_runner.py`), **FreeRouting** (`runners/freerouting_runner.py`), **TraceForge** (`runners/traceforge_runner.py`), and any external `--runner custom` CLI.
-- **Automated Judge Suite Verified (`5/5` Tests Passing)**: Manifest integrity, DRC classification, `S1`/`S2` copper stripping, runner checks, and live KiCad 10 `99 mm` canary verification pass in [`tests/test_judge_unit.py`](./tests/test_judge_unit.py).
+- **14/14 Human Reference Boards Pass**: Every board in [`manifest/corpus_manifest.yaml`](./manifest/corpus_manifest.yaml) ran through KiCad `10.0.6` (`Darwin arm64`) with `0` fatal routing errors, `0` missing connections, `14/14` JLCPCB standard DFM pass, and `14/14` `99 mm` rule-compilation sanity passes ([`results/oracle_baseline.json`](./results/oracle_baseline.json)).
+- **Four Runner Adapters Included**: Ready-to-run adapters for **Human Oracle** (`runners/oracle_runner.py`), **FreeRouting** (`runners/freerouting_runner.py`), **TraceForge** (`runners/traceforge_runner.py`), and any external `--runner custom` CLI.
+- **Automated Judge Test Suite (`tests/test_judge_unit.py`)**: Contains `5` automated checks covering manifest integrity, DRC classification, schema validation, runner flags, and live KiCad 10 `S1`/`S2` + `99 mm` canary verification (`4` run offline; the live board check runs once `fetch_corpus.py` populates `.oss_cache`).
 
-> **Honest Scope Note**: This repository ships the neutral KiCad 10 judge, board manifest, and verified 14-board Human Oracle baseline (`results/oracle_baseline.json`). Contender routers (`freerouting.jar` or an external TraceForge install) are supplied by the user — this repo does not bundle third-party Java binaries or external solver binaries.
+> **Scope Note**: This repository ships the neutral KiCad 10 judge, board manifest, and verified 14-board Human Oracle baseline (`results/oracle_baseline.json`). External contenders (`freerouting.jar` or a TraceForge install) must be supplied by the user; no third-party solver binaries are bundled here.
 
 ---
 
-## Visual Proof: Real Boards & Routing Artifacts
+## Visual Proof: Real Boards and Routing Artifacts
 
-All renders below hide solid ground copper pours (`GROUND HIDDEN`) so you can directly inspect every trace, via, pad, and potential dangling stub.
+All renders below hide solid ground copper pours (`GROUND HIDDEN`) so you can inspect every trace, via, pad, and potential stub directly.
 
-### 1. 4-Layer ESP32-S3 Routing Progression (`l3_4l_mcu_qfn` — Top Copper `F.Cu`)
+### 1. 4-Layer ESP32-S3 Routing Progression (`l3_4l_mcu_qfn`, Top Copper `F.Cu`)
 
-From an intermediate bus skeleton during development, to a completed automated `S2` reroute, alongside the original human layout:
+Comparison across an intermediate bus skeleton during development, a completed automated `S2` reroute, and the original human layout:
 
 | In-Progress Bus Skeleton | Automated Full Reroute (`S2 After`) | Original Human Reference (`Oracle`) |
 | :---: | :---: | :---: |
 | <img src="./docs/assets/showcase/l3_esp32s3_stage_bus_fcu.png" width="240" alt="ESP32-S3 bus skeleton F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_auto_s2_fcu.png" width="240" alt="ESP32-S3 S2 automated reroute F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_oracle_fcu.png" width="240" alt="ESP32-S3 Human Oracle F.Cu" /> |
 | `340` tracks · `102` vias (bus skeleton locked before full fill) | `464` tracks · `159` vias (full `S2` completion) | `491` tracks · `130` vias (`0` fatal DRC · `0` unconn) |
 
-### 2. Compact 2-Layer Sensor Board (`l1_2l_sensor` — Top Copper `F.Cu`)
+### 2. Compact 2-Layer Sensor Board (`l1_2l_sensor`, Top Copper `F.Cu`)
 
-Side-by-side comparison on a 25.5 × 25.5 mm 2-layer IMU board (`SparkFun Qwiic IMU BMI330`):
+Side-by-side comparison on a `25.5 x 25.5 mm` 2-layer IMU board (`SparkFun Qwiic IMU BMI330`):
 
 | Original Human Reference (`Oracle`) | Automated Full Reroute (`S2 After`) |
 | :---: | :---: |
 | <img src="./docs/assets/showcase/l1_2l_sensor_oracle_fcu.png" width="330" alt="BMI330 Human Oracle F.Cu" /> | <img src="./docs/assets/showcase/l1_2l_sensor_auto_s2_fcu.png" width="330" alt="BMI330 Automated S2 F.Cu" /> |
 | `101` F.Cu tracks (`152` total) · `30` vias | `61` F.Cu tracks · `19` vias (shorter surface routing) |
 
-### 3. Hard 6-Layer Boards (`queue: large` — Top Copper `F.Cu`)
+### 3. Hard 6-Layer Boards (`queue: large`, Top Copper `F.Cu`)
 
-High-density BGA and robotics controller targets included to stress-test scalability beyond simple 2L/4L boards:
+High-density BGA and robotics controller targets included to test scaling beyond simple 2L/4L boards:
 
-| `l12_6l_lpddr4_testbed` — Antmicro LPDDR4 Testbed (6L) | `l13_6l_xrp_controller` — SparkFun XRP Controller (6L) |
+| `l12_6l_lpddr4_testbed`: Antmicro LPDDR4 Testbed (6L) | `l13_6l_xrp_controller`: SparkFun XRP Controller (6L) |
 | :---: | :---: |
 | <img src="./docs/assets/showcase/l12_6l_lpddr4_oracle_fcu.png" width="390" alt="Antmicro LPDDR4 Testbed 6L F.Cu" /> | <img src="./docs/assets/showcase/l13_6l_xrp_oracle_fcu.png" width="360" alt="SparkFun XRP Controller 6L F.Cu" /> |
 | `68` footprints · `262` nets · `1498` tracks · `248` vias | `387` footprints · `160` nets · `1630` tracks · `510` vias |
 
 ---
 
-## How the Benchmark Works
+## How Evaluation Works
 
 ![How Open PCB Routing Benchmarks Works](./docs/assets/benchmark-workflow.svg)
 
-1. **Same Real Boards**: `scripts/fetch_corpus.py` clones the exact pinned commit SHA of each board into `.oss_cache/` (no third-party PCB files are committed to this repo).
-2. **Two Realistic Tasks**:
-   - **`S1` (Local Fix)**: Clears copper inside one dense hotspot window (`8–12 mm`) and asks the router to reconnect everything without breaking surrounding tracks.
-   - **`S2` (Full Reroute)**: Strips all unlocked tracks and vias while keeping component placement and copper zones intact.
-3. **Rule-Lock & Sanity Canary**: Before running `kicad-cli pcb drc --severity-all --refill-zones`, `judge/evaluate.py` restores the original `.kicad_pro` and `.kicad_dru` files and runs an isolated `99 mm` clearance canary check (`dru_compiled == true`) so silent rule-check failures cannot slip through.
+1. **Same Real Boards**: `scripts/fetch_corpus.py` clones the exact pinned commit SHA of each board into `.oss_cache/`. No third-party PCB files are committed to this repository.
+2. **Two Practical Workloads**:
+   - **`S1` (Local Fix)**: Clears copper inside one dense hotspot window (`8-12 mm`) and requires the router to reconnect everything without disturbing surrounding traces.
+   - **`S2` (Full Reroute)**: Strips all unlocked tracks and vias while keeping component placement and copper zone definitions intact.
+3. **Rule-Lock and Sanity Canary**: Before running `kicad-cli pcb drc --severity-all --refill-zones`, `judge/evaluate.py` restores the original `.kicad_pro` and `.kicad_dru` files and runs an isolated `99 mm` clearance canary check (`dru_compiled == true`) so silent rule-check failures cannot slip through.
 
 ---
 
-## 14-Board Verified Baseline (KiCad `10.0.6`)
+## 14-Board Verified Baseline (KiCad 10.0.6)
 
 Measured on `Darwin arm64` across all 14 unmodified Human Oracle boards ([`results/oracle_baseline.json`](./results/oracle_baseline.json)):
 
@@ -108,7 +110,7 @@ Measured on `Darwin arm64` across all 14 unmodified Human Oracle boards ([`resul
 | `l13_6l_xrp_controller` | 6L | large | SparkFun XRP Controller | 63.6×54.1 | 387 | 160 | 1630 | 510 | 2980.0 | `0 / 0` | Yes |
 | `l14_4l_pico_ice` | 4L | large | tinyVision.ai pico-ice (Rev3) | 23.0×61.1 | 101 | 98 | 1689 | 189 | 2289.4 | `0 / 0` | Yes |
 
-*\* Notes: `l5` (11), `l6` (1), and `l10` (8) have footprint-intrinsic connector/mounting-hole DRC items in the source library (`exempt_footprint_intrinsic_drc: true`, referencing zero tracks/vias); `l11` and `l12` carry `known_oracle_exemptions: [zones_intersect]` for overlapping source zone polygons.*
+*\* Notes: `l5` (11), `l6` (1), and `l10` (8) carry footprint-intrinsic connector or mounting-hole DRC items in the upstream library (`exempt_footprint_intrinsic_drc: true`, involving zero tracks or vias). `l11` and `l12` carry `known_oracle_exemptions: [zones_intersect]` for overlapping source zone polygons.*
 
 ---
 
@@ -116,7 +118,7 @@ Measured on `Darwin arm64` across all 14 unmodified Human Oracle boards ([`resul
 
 ### Requirements
 
-- **KiCad 10** (`kicad-cli` + KiCad's bundled Python with `pcbnew` and `PyYAML`; `Pillow` optional for `--render-dir`)
+- **KiCad 10** (`kicad-cli` plus KiCad's bundled Python with `pcbnew` and `PyYAML`; `Pillow` optional for `--render-dir`)
 - **Git**
 
 ### 1. Download the 14 Pinned Boards
@@ -163,13 +165,13 @@ export TRACEFORGE_BIN=/path/to/router-cli
 
 ---
 
-## GPSX LAB Hardware & EDA Ecosystem
+## GPSX LAB Hardware and EDA Ecosystem
 
-| Project | Role in Workflow | Highlights | License |
+| Project | Role | What It Solves | License |
 | :--- | :--- | :--- | :---: |
-| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | Concept & Product Definition | Single `ProductSpec` JSON syncing 3D enclosures, sketches, PCB spatial clearances, screen UX, and offline HTML spec exports. | `MIT` |
-| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 Routing Adapter & Differential DRC | Deterministic `pcbnew` bridge, `JSON IR v1.0`, safe `/tmp` triplet staging, silkscreen solver, and `router-cli` installer. | `MIT` |
-| **Open PCB Routing Benchmarks** *(this repository)* | Neutral 14-Board Benchmark Suite | Router-agnostic KiCad 10 DRC + `99 mm` DRU canary judge, `S1`/`S2` tasks, Human Oracle baseline, and pluggable runner adapters. | `MIT` |
+| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | Early Product Spec Alignment | Syncs 3D enclosures, 2D engineering sketches, PCB clearance checks, screen states, and offline HTML spec exports from one `ProductSpec` JSON file. | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 Routing Bridge | Exports boards to `JSON IR v1.0`, stages rules safely in `/tmp`, writes routes back into KiCad, and cross-checks against `kicad-cli` DRC. | `MIT` |
+| **Open PCB Routing Benchmarks** *(this repository)* | 14-Board Fair Benchmark | Grades any PCB router on 14 real open-source KiCad boards (2L/4L/6L) using KiCad 10 official DRC, `99 mm` canary checks, and `S1`/`S2` tasks. | `MIT` |
 
 ---
 
@@ -192,15 +194,15 @@ open-pcb-routing-benchmarks/
 ├── results/
 │   ├── schema.json                 # Report JSON Schema (v1.0)
 │   └── oracle_baseline.json        # Measured 14-board KiCad 10.0.6 Human Oracle baseline
-├── docs/assets/                    # Bilingual banners, workflow diagrams, and real PCB showcase PNGs
+├── docs/assets/                    # Spider logo, bilingual banners, workflow SVGs & showcase PNGs
 ├── tests/test_judge_unit.py        # Automated unit & KiCad 10 integration tests
 └── LICENSE                         # MIT License (GPSX LAB LLC)
 ```
 
 ---
 
-## License & Credits
+## License and Credits
 
-- Benchmark harness, scripts, and baseline JSONs: **[MIT License](./LICENSE)** (`Copyright (c) 2026 GPSX LAB LLC`).
-- Upstream PCB designs fetched by `scripts/fetch_corpus.py` retain their original open-hardware licenses (`MIT`, `Apache-2.0`, `CC-BY-SA-4.0`) as listed in [`manifest/corpus_manifest.yaml`](./manifest/corpus_manifest.yaml).
+- Benchmark harness, scripts, and baseline JSONs: **[MIT License](./LICENSE)** (Copyright (c) 2026 GPSX LAB LLC).
+- Upstream PCB designs fetched by `scripts/fetch_corpus.py` keep their original open-hardware licenses (`MIT`, `Apache-2.0`, `CC-BY-SA-4.0`) as listed in [`manifest/corpus_manifest.yaml`](./manifest/corpus_manifest.yaml).
 - Want to add a board or submit your router's results? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
