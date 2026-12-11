@@ -28,7 +28,6 @@ def _find_traceforge_root(explicit: pathlib.Path | None = None) -> pathlib.Path 
         explicit,
         pathlib.Path(os.environ["TRACEFORGE_ROOT"]) if os.environ.get("TRACEFORGE_ROOT") else None,
         REPO_ROOT.parent / "traceforge",
-        REPO_ROOT.parent / "traceforge-core",
     ]
     for cand in candidates:
         if cand is not None and (cand / "adapters" / "kicad-python" / "router_bridge.py").exists():

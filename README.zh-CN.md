@@ -38,7 +38,7 @@
 - **四类运行器开箱即用**：内置 **人类原板基线**（`oracle_runner.py`）、**FreeRouting**（`freerouting_runner.py`）、**TraceForge**（`traceforge_runner.py`）以及任意第三方命令行的 `--runner custom` 接入接口。
 - **自动化测试全部通过（`5/5`）**：语料清单完整性、DRC 违规分类、`S1`/`S2` 剥铜不变量、运行器自检及 KiCad 10 金丝雀实测均已通过 [`tests/test_judge_unit.py`](./tests/test_judge_unit.py) 验证。
 
-> **客观边界说明**：本仓库只公开中立的 KiCad 10 裁判套件、14 板锁版本清单与实测基线数据；第三方选手（如 `freerouting.jar` 或外部 TraceForge 安装包）需由使用者自备，本仓库不打包闭源内核或第三方 Java 包。
+> **客观边界说明**：本仓库只公开中立的 KiCad 10 裁判套件、14 板锁版本清单与实测基线数据；第三方选手（如 `freerouting.jar` 或外部 TraceForge 安装包）需由使用者自备，本仓库不打包第三方布线器可执行文件或 Java 包。
 
 ---
 
@@ -50,9 +50,9 @@
 
 展示从开发过程中的“总线骨架阶段”，到整板自动重布（`S2`）完成，再到人类原板对照的直观对比：
 
-| 过程产物：总线骨架锁定（`T3_bus`） | 自动整板重布结果（`S2 After`） | 人类工程师原板（`Oracle`） |
+| 过程产物：关键总线骨架 | 自动整板重布结果（`S2 After`） | 人类工程师原板（`Oracle`） |
 | :---: | :---: | :---: |
-| <img src="./docs/assets/showcase/l3_esp32s3_stage_bus_fcu.png" width="240" alt="ESP32-S3 T3_bus 过程图" /> | <img src="./docs/assets/showcase/l3_esp32s3_auto_s2_fcu.png" width="240" alt="ESP32-S3 S2 自动重布结果" /> | <img src="./docs/assets/showcase/l3_esp32s3_oracle_fcu.png" width="240" alt="ESP32-S3 人类原板参考" /> |
+| <img src="./docs/assets/showcase/l3_esp32s3_stage_bus_fcu.png" width="240" alt="ESP32-S3 关键总线骨架过程图" /> | <img src="./docs/assets/showcase/l3_esp32s3_auto_s2_fcu.png" width="240" alt="ESP32-S3 S2 自动重布结果" /> | <img src="./docs/assets/showcase/l3_esp32s3_oracle_fcu.png" width="240" alt="ESP32-S3 人类原板参考" /> |
 | `340` 段走线 · `102` 过孔（先锁关键通道） | `464` 段走线 · `159` 过孔（整板 `S2` 收敛） | `491` 段走线 · `130` 过孔（`0` 违规 · `0` 未连） |
 
 ### 2. 紧凑型双层传感器板对照（`l1_2l_sensor` · 顶层 `F.Cu`）
@@ -160,6 +160,16 @@ export TRACEFORGE_BIN=/path/to/router-cli
   --board l1_2l_sensor \
   --output /tmp/custom_l1_s2.json
 ```
+
+---
+
+## GPSX LAB 开源硬件工具链
+
+| 项目 | 定位与分工 | 核心能力 | 开源协议 |
+| :--- | :--- | :--- | :---: |
+| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | 硬件概念定义与外观对齐 | 单一 `ProductSpec` JSON 联动 3D 外壳、手绘草图、PCB 空间干涉校验、屏幕 UX 模拟与离线 HTML 规格书。 | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 布线适配与差分 DRC | 确定性 `pcbnew` 桥接、`JSON IR v1.0` 契约、`/tmp` 三件套安全暂存、丝印求解器与 `router-cli` 安装器。 | `MIT` |
+| **Open PCB Routing Benchmarks** *（本仓库）* | 中立 14 板布线公平基准 | 路由无关 KiCad 10 官方 DRC + `99 mm` 金丝雀裁判、`S1`/`S2` 考题、人类原板基线与通用选手接口。 | `MIT` |
 
 ---
 

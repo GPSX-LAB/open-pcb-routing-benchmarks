@@ -38,7 +38,7 @@ Instead of testing routers on artificial grid puzzles or cherry-picked boards, i
 - **Plug-and-Play Runner Adapters Included**: Ready-to-use adapters for **Human Oracle** (`runners/oracle_runner.py`), **FreeRouting** (`runners/freerouting_runner.py`), **TraceForge** (`runners/traceforge_runner.py`), and any external `--runner custom` CLI.
 - **Automated Judge Suite Verified (`5/5` Tests Passing)**: Manifest integrity, DRC classification, `S1`/`S2` copper stripping, runner checks, and live KiCad 10 `99 mm` canary verification pass in [`tests/test_judge_unit.py`](./tests/test_judge_unit.py).
 
-> **Honest Scope Note**: This repository ships the neutral KiCad 10 judge, board manifest, and verified 14-board Human Oracle baseline (`results/oracle_baseline.json`). Contender routers (`freerouting.jar` or an external TraceForge install) are supplied by the user — this repo does not bundle third-party Java binaries or closed-source solver cores.
+> **Honest Scope Note**: This repository ships the neutral KiCad 10 judge, board manifest, and verified 14-board Human Oracle baseline (`results/oracle_baseline.json`). Contender routers (`freerouting.jar` or an external TraceForge install) are supplied by the user — this repo does not bundle third-party Java binaries or external solver binaries.
 
 ---
 
@@ -50,9 +50,9 @@ All renders below hide solid ground copper pours (`GROUND HIDDEN`) so you can di
 
 From an intermediate bus skeleton during development, to a completed automated `S2` reroute, alongside the original human layout:
 
-| In-Progress Bus Skeleton (`T3_bus`) | Automated Full Reroute (`S2 After`) | Original Human Reference (`Oracle`) |
+| In-Progress Bus Skeleton | Automated Full Reroute (`S2 After`) | Original Human Reference (`Oracle`) |
 | :---: | :---: | :---: |
-| <img src="./docs/assets/showcase/l3_esp32s3_stage_bus_fcu.png" width="240" alt="ESP32-S3 T3_bus skeleton F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_auto_s2_fcu.png" width="240" alt="ESP32-S3 S2 automated reroute F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_oracle_fcu.png" width="240" alt="ESP32-S3 Human Oracle F.Cu" /> |
+| <img src="./docs/assets/showcase/l3_esp32s3_stage_bus_fcu.png" width="240" alt="ESP32-S3 bus skeleton F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_auto_s2_fcu.png" width="240" alt="ESP32-S3 S2 automated reroute F.Cu" /> | <img src="./docs/assets/showcase/l3_esp32s3_oracle_fcu.png" width="240" alt="ESP32-S3 Human Oracle F.Cu" /> |
 | `340` tracks · `102` vias (bus skeleton locked before full fill) | `464` tracks · `159` vias (full `S2` completion) | `491` tracks · `130` vias (`0` fatal DRC · `0` unconn) |
 
 ### 2. Compact 2-Layer Sensor Board (`l1_2l_sensor` — Top Copper `F.Cu`)
@@ -160,6 +160,16 @@ export TRACEFORGE_BIN=/path/to/router-cli
   --board l1_2l_sensor \
   --output /tmp/custom_l1_s2.json
 ```
+
+---
+
+## GPSX LAB Hardware & EDA Ecosystem
+
+| Project | Role in Workflow | Highlights | License |
+| :--- | :--- | :--- | :---: |
+| **[OhMyHardware](https://github.com/GPSX-LAB/ohmyhardware)** | Concept & Product Definition | Single `ProductSpec` JSON syncing 3D enclosures, sketches, PCB spatial clearances, screen UX, and offline HTML spec exports. | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 Routing Adapter & Differential DRC | Deterministic `pcbnew` bridge, `JSON IR v1.0`, safe `/tmp` triplet staging, silkscreen solver, and `router-cli` installer. | `MIT` |
+| **Open PCB Routing Benchmarks** *(this repository)* | Neutral 14-Board Benchmark Suite | Router-agnostic KiCad 10 DRC + `99 mm` DRU canary judge, `S1`/`S2` tasks, Human Oracle baseline, and pluggable runner adapters. | `MIT` |
 
 ---
 
