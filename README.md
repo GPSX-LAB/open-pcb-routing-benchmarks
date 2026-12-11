@@ -1,4 +1,4 @@
-# <img src="./docs/assets/logo-spider.svg" width="36" height="36" align="absmiddle" alt="Open PCB Routing Benchmarks Logo" /> Open PCB Routing Benchmarks
+# <img src="./docs/assets/logo-spider.svg" width="44" height="44" align="absmiddle" alt="Open PCB Routing Benchmarks Logo" /> Open PCB Routing Benchmarks
 
 [中文](./README.zh-CN.md) · [What It Is](#what-is-this) · [What You Can Do](#what-can-you-do-with-it) · [Visual Proof](#visual-proof-real-boards--routing-artifacts) · [Verified Baseline](#14-board-verified-baseline-kicad-1006) · [Quick Start](#quick-start)
 
