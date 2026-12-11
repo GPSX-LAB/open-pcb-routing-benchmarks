@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="banner-title">
-  <title id="banner-title">Open PCB Routing Benchmarks — Fair Driving Test for PCB Auto-Routers</title>
+  <title id="banner-title">Open PCB Routing Benchmarks: Fair Benchmark for PCB Auto-Routers</title>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d2248"/>
@@ -95,7 +95,7 @@
     <!-- Left Content -->
     <rect x="44" y="52" width="8" height="44" rx="4" fill="#38bdf8"/>
     <text x="68" y="84" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="-0.4">Open PCB Routing Benchmarks</text>
-    <text x="68" y="122" font-size="16" fill="#dbeafe">A fair, reproducible driving test for PCB auto-routers on 14 real open-source KiCad boards</text>
+    <text x="68" y="122" font-size="16" fill="#dbeafe">Fair, reproducible benchmark for PCB auto-routers on 14 real open-source KiCad boards</text>
     <text x="68" y="148" font-size="13.5" fill="#93c5fd">Graded by KiCad 10 official DRC · Rule-lock protection · JLCPCB DFM · Copper-only visual inspection</text>
 
     <!-- Metric Pills -->
